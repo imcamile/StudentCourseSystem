@@ -1,0 +1,58 @@
+# Project: StudentCourseSystem
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = main.o Student.o Course.o Enrollment.o EnrollmentManager.o FileManager.o CourseAnalysis.o ExtensionHub.o AcademicWarning.o WaitingListManager.o WaitingListStorage.o
+LINKOBJ  = main.o Student.o Course.o Enrollment.o EnrollmentManager.o FileManager.o CourseAnalysis.o ExtensionHub.o AcademicWarning.o WaitingListManager.o WaitingListStorage.o
+LIBS     = -L"D:/C++/Dev-Cpp/MinGW64/lib" -L"D:/C++/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc -static-libgcc -static-libstdc++
+INCS     = -I"D:/C++/Dev-Cpp/MinGW64/include" -I"D:/C++/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"D:/C++/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include"
+CXXINCS  = -I"D:/C++/Dev-Cpp/MinGW64/include" -I"D:/C++/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"D:/C++/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"D:/C++/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++"
+BIN      = StudentCourseSystem.exe
+CXXFLAGS = $(CXXINCS) -std=c++11 -Wall -Wextra -pedantic -finput-charset=GBK -fexec-charset=UTF-8
+CFLAGS   = $(INCS) 
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+main.o: main.cpp
+	$(CPP) -c main.cpp -o main.o $(CXXFLAGS)
+
+Student.o: Student.cpp
+	$(CPP) -c Student.cpp -o Student.o $(CXXFLAGS)
+
+Course.o: Course.cpp
+	$(CPP) -c Course.cpp -o Course.o $(CXXFLAGS)
+
+Enrollment.o: Enrollment.cpp
+	$(CPP) -c Enrollment.cpp -o Enrollment.o $(CXXFLAGS)
+
+EnrollmentManager.o: EnrollmentManager.cpp
+	$(CPP) -c EnrollmentManager.cpp -o EnrollmentManager.o $(CXXFLAGS)
+
+FileManager.o: FileManager.cpp
+	$(CPP) -c FileManager.cpp -o FileManager.o $(CXXFLAGS)
+
+CourseAnalysis.o: CourseAnalysis.cpp
+	$(CPP) -c CourseAnalysis.cpp -o CourseAnalysis.o $(CXXFLAGS)
+
+ExtensionHub.o: ExtensionHub.cpp
+	$(CPP) -c ExtensionHub.cpp -o ExtensionHub.o $(CXXFLAGS)
+
+AcademicWarning.o: AcademicWarning.cpp
+	$(CPP) -c AcademicWarning.cpp -o AcademicWarning.o $(CXXFLAGS)
+
+WaitingListManager.o: WaitingListManager.cpp
+	$(CPP) -c WaitingListManager.cpp -o WaitingListManager.o $(CXXFLAGS)
+
+WaitingListStorage.o: WaitingListStorage.cpp
+	$(CPP) -c WaitingListStorage.cpp -o WaitingListStorage.o $(CXXFLAGS)

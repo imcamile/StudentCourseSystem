@@ -1,0 +1,16 @@
+Dev-C++项目验证记录 2026-11-23
+基线：用户ZIP eca0feb5，替换为菜单输入修正版Student.cpp（d7476aa9）。
+业务源码与该最新基线逐字节一致，本次仅增加Dev-C++项目文件和说明。
+项目：Ver=2、Type=1、IsCpp=1、UnitCount=14；6个cpp编译链接，5个h和3个txt仅展示。
+采用相对路径，只有一个main；未包含GradeManager或旧入口。
+
+实际编译器：D:/C++/Dev-Cpp/MinGW64/bin/g++.exe，TDM-GCC4.9.2。
+编译参数：-std=c++11 -Wall -Wextra -pedantic -finput-charset=GBK -fexec-charset=UTF-8。
+链接参数：-static-libgcc -static-libstdc++。
+结果：编译和链接成功，零警告。
+实际程序：七项菜单、中文、错误整数、先修条件、成绩、选课、统计、手动读写、保存重启读回均通过。
+以上由已安装配套编译器直接执行，图形IDE打开验证未完成；该区别未隐藏。
+
+编译器和程序最初在受限的执行方式下出现DLL重定位错误，
+改用获准的执行方式后同一安装编译器与同一生成程序正常编译运行，未改系统或软件设置。
+用户业务代码、E盘工程及微信来源文件均未修改；本地归档已哈希核对。

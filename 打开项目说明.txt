@@ -1,0 +1,46 @@
+Dev-C++ 项目打开与运行
+
+这个文件夹已整合成一个C++控制台项目，包含最新的学生菜单输入修正版。
+工程入口文件是 StudentCourseSystem.dev。
+
+使用方法
+1. 将整个压缩包解压到一个新文件夹，不能在压缩包预览窗口里直接编译。
+2. 打开Dev-C++，选择“文件”菜单中的打开命令，选中StudentCourseSystem.dev。
+   也可以双击.dev文件；若Windows未关联软件，就在Dev-C++中打开它。
+3. 左侧项目中可看到Sources、Headers、Data三个分组。
+4. 点击“编译运行”（Dev-C++5.11通常为F11）。
+5. 首次正常启动应显示：加载完成：5名学生，3门课程，8条选课记录。
+
+为什么要一起保留这些文件
+.dev保存项目名称、文件清单和编译选项，不会把源码内容全部装进一个文件。
+.cpp保存实现，.h保存类声明，三份.txt保存运行数据。因此移动和提交时应带整个文件夹。
+添加新文件时使用Dev-C++项目中的添加文件功能；现有文件已经全部添加，不需要再加一次。
+工程只有main.cpp一个入口，旧GradeManager.cpp、main(2).cpp、1.cpp均不需要加入。
+
+配置已经完成
+6个.cpp参与编译链接；5个.h展示在项目中，3个.txt作为数据展示而不参与编译。
+控制台C++项目；C++11；源码GBK，运行字符串UTF-8；程序输出在当前项目目录。
+项目设置使用相对文件名，不依赖我这里的工作目录或某个固定盘符。
+请保留项目内的编译参数，不要把源码GBK和数据UTF-8随意互换。
+如果启动提示文件不存在，请检查程序工作目录是否为三份txt所在文件夹。
+
+本次实际验证
+使用你电脑Dev-C++5.11配套的TDM-GCC4.9.2，以项目配置参数编译，零警告。
+运行检查通过：中文和样例5/3/8、学生错误输入拒绝、查询、先修课拒绝、成绩修改、
+选课、排名/分数段/课程统计、手动保存/重新加载、退出保存及重启读回。
+测试使用工作目录中的副本，没有改变下载包中的样例文件。
+.dev文件的14个相对路径、6个编译单元、头文件/数据不编译、唯一main均已逐项核查。
+本次验证的是配套编译器及生成程序；没有把未成功启动的IDE窗口操作算作已通过的图形界面测试。
+
+文件结构
+StudentCourseSystem.dev
+main.cpp
+Student.h / Student.cpp
+Course.h / Course.cpp
+Enrollment.h / Enrollment.cpp
+EnrollmentManager.h / EnrollmentManager.cpp
+FileManager.h / FileManager.cpp
+students.txt / courses.txt / enrollments.txt
+
+项目格式参照Dev-C++项目读写实现：
+https://github.com/Embarcadero/Dev-Cpp/blob/master/Source/Project.pas
