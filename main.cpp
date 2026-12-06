@@ -6,6 +6,8 @@
 #include "ExtensionHub.h"
 #include "WaitingListManager.h"
 #include "DataTools.h"
+#include "ScheduleManager.h"
+#include "CourseRecommendation.h"
 
 #include <iostream>
 #include <sstream>
@@ -54,11 +56,13 @@ int main() {
     EnrollmentManager enrollmentManager(enrollments, students, courses);
     FileManager files(students, courses, enrollments);
     WaitingListManager waitingLists(students, courses, enrollmentManager);
+    ScheduleManager schedules(students, courses, enrollmentManager);
     students.setDeleteCallback([&waitingLists](const std::string& id) {
         waitingLists.removeByStudent(id);
     });
-    courses.setDeleteCallback([&waitingLists](const std::string& id) {
+    courses.setDeleteCallback([&waitingLists, &schedules](const std::string& id) {
         waitingLists.removeByCourse(id);
+        schedules.removeByCourse(id);
     });
     courses.setCapacityIncreaseCallback([&waitingLists](const std::string& id) {
         waitingLists.notifyVacancy(id);
@@ -66,10 +70,21 @@ int main() {
     enrollmentManager.setDropCallback([&waitingLists](const std::string& id) {
         waitingLists.notifyVacancy(id);
     });
+    enrollmentManager.setAdditionalEnrollmentCheck(
+        [&schedules](const std::string& sid, const std::string& cid, std::string& error) {
+            return schedules.checkSelection(sid, cid, error);
+        });
     files.setExtensionCallbacks(
-        [&waitingLists]() { return waitingLists.prepareLoad(); },
-        [&waitingLists]() { waitingLists.commitLoad(); },
-        [&waitingLists]() { return waitingLists.saveAll(); });
+        [&waitingLists, &schedules]() {
+            return waitingLists.prepareLoad() && schedules.prepareLoad();
+        },
+        [&waitingLists, &schedules]() {
+            schedules.commitLoad();
+            waitingLists.commitLoad();
+        },
+        [&waitingLists, &schedules]() {
+            return waitingLists.saveAll() && schedules.saveAll();
+        });
 
     // 启动自动加载；真正读取失败时停止，避免空数据覆盖原文件。
     if (!files.loadAll()) {
@@ -81,6 +96,9 @@ int main() {
     ExtensionHub extensions(students, courses, enrollmentManager);
     extensions.bindWaitingLists(waitingLists);
     extensions.bindDataTools(dataTools);
+    CourseRecommendation recommendations(students, courses, enrollmentManager, schedules);
+    extensions.bindSchedules(schedules);
+    extensions.bindRecommendations(recommendations);
 
     while (true) {
         std::cout << "\n===== 学生选课与成绩管理系统 =====\n"

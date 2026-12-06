@@ -8,6 +8,8 @@ class CourseManager;
 class EnrollmentManager;
 class WaitingListManager;
 class DataTools;
+class ScheduleManager;
+class CourseRecommendation;
 
 // 保留已验收模块，追加本次批准的课程候补入口。
 class ExtensionHub {
@@ -18,6 +20,8 @@ public:
     void menu();
     void bindWaitingLists(WaitingListManager& manager);
     void bindDataTools(DataTools& tools);
+    void bindSchedules(ScheduleManager& manager);
+    void bindRecommendations(CourseRecommendation& recommendations);
 
 private:
     CourseAnalysis courseAnalysis_;
@@ -26,6 +30,8 @@ private:
     const StudentManager* students_;
     WaitingListManager* waitingLists_ = nullptr;
     DataTools* dataTools_ = nullptr;
+    ScheduleManager* schedules_ = nullptr;
+    CourseRecommendation* recommendations_ = nullptr;
 };
 
 #endif

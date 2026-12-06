@@ -118,7 +118,7 @@ std::string FileManager::path(const std::string& filename) const {
 
 bool FileManager::loadAll() {
     if (prepareExtensionLoad_ && !prepareExtensionLoad_()) {
-        std::cout << "本次加载取消：候补文件读取失败，原内存数据保持不变。\n";
+        std::cout << "本次加载取消：扩展数据读取失败，原内存数据保持不变。\n";
         return false;
     }
     std::vector<Row> sr, cr, er;
@@ -216,7 +216,7 @@ bool FileManager::saveAll() {
     if (!writeFiles(files)) return false;
     std::cout << "保存成功：students.txt、courses.txt、enrollments.txt。\n";
     if (saveExtension_ && !saveExtension_()) {
-        std::cout << "原三文件已保存，但候补保存失败，请重试；未报告全部保存成功。\n";
+        std::cout << "原三文件已保存，但扩展数据未全部保存，请查看具体错误并重试。\n";
         return false;
     }
     return true;

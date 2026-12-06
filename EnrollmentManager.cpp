@@ -88,6 +88,9 @@ bool EnrollmentManager::checkEnrollment(const std::string& studentId,
         }
     }
 
+    // ignoreCapacity不绕过附加时间限制。
+    if (additionalEnrollmentCheck_ &&
+        !additionalEnrollmentCheck_(studentId, courseId, errMsg)) return false;
     return true;
 }
 

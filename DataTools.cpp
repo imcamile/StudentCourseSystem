@@ -192,7 +192,7 @@ void DataTools::archiveSemester() {
             std::cout << "归档失败：学期名称只能包含英文字母、数字和下划线。\n"; return;
         }
     }
-    const char* stems[]={"students","courses","enrollments","waitinglists"};
+    const char* stems[]={"students","courses","enrollments","waitinglists","schedules"};
     std::vector<std::string> targets, contents;
     for (const char* stem:stems) {
         const std::string target=std::string(stem)+"_"+semester+".txt";
@@ -220,7 +220,7 @@ void DataTools::archiveSemester() {
         }
         created.push_back(targets[i]);
     }
-    std::cout << "归档成功！已保存当前数据并生成四份备份：\n";
+    std::cout << "归档成功！已保存当前数据并生成五份备份：\n";
     for (const auto& name:targets) std::cout << name << '\n';
 }
 

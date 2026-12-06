@@ -31,6 +31,11 @@ public:
     // 默认保留原全部检查；候补申请时只跳过容量检查，再独立要求课程已满。
     bool checkEnrollment(const std::string& studentId, const std::string& courseId,
                          std::string& errMsg, bool ignoreCapacity = false) const;
+    // 可选附加选课检查：未绑定时保持原资格行为。
+    void setAdditionalEnrollmentCheck(
+        const std::function<bool(const std::string&, const std::string&, std::string&)>& check) {
+        additionalEnrollmentCheck_ = check;
+    }
     void setDropCallback(const std::function<void(const std::string&)>& callback) {
         dropCallback_ = callback;
     }
@@ -77,6 +82,7 @@ private:
     CourseManager&  courseMgr_;
 
     std::function<void(const std::string&)> dropCallback_;
+    std::function<bool(const std::string&, const std::string&, std::string&)> additionalEnrollmentCheck_;
 
     double calcGpa(const std::string& studentId, bool& hasAnyScore) const;
 };
